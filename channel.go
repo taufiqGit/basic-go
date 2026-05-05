@@ -5,26 +5,49 @@ import (
 	"runtime"
 )
 
+// func main() {
+// 	runtime.GOMAXPROCS(2)
+
+// 	var messages = make(chan string)
+
+// 	var sayHelloTo = func(who string) {
+// 		var data = fmt.Sprintf("hello %s", who)
+// 		messages <- data
+// 	}
+
+// 	go sayHelloTo("john wick")
+// 	go sayHelloTo("ethan hunt")
+// 	go sayHelloTo("jason bourne")
+
+// 	var message1 = <-messages
+// 	fmt.Println(message1)
+
+// 	var message2 = <-messages
+// 	fmt.Println(message2)
+
+// 	var message3 = <-messages
+// 	fmt.Println(message3)
+
+// 	// var message4 = <-messages
+// 	// fmt.Println(message4)
+// }
+
+func printMessage(what chan string) {
+	fmt.Println(<-what)
+}
+
 func main() {
 	runtime.GOMAXPROCS(2)
-
 	var messages = make(chan string)
 
-	var sayHelloTo = func(who string) {
-		var data = fmt.Sprintf("hello %s", who)
-		messages <- data
+	for _, each := range []string{"john wick", "ethan hunt", "jason bourne"} {
+		go func(who string) {
+			var data = fmt.Sprintf("hello %s", who)
+			messages <- data
+		}(each)
 	}
 
-	go sayHelloTo("john wick")
-	go sayHelloTo("ethan hunt")
-	go sayHelloTo("jason bourne")
-
-	var message1 = <-messages
-	fmt.Println(message1)
-
-	var message2 = <-messages
-	fmt.Println(message2)
-
-	var message3 = <-messages
-	fmt.Println(message3)
+	for i := 0; i < 3; i++ {
+		printMessage(messages)
+	}
 }
