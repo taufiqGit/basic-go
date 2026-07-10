@@ -1,10 +1,10 @@
-package main
+package hello
 
 import (
-	"fmt" 
-	"math/rand" 
-	"time"
+	"fmt"
 	"math"
+	"math/rand"
+	"time"
 )
 
 var randomizer = rand.New(rand.NewSource(time.Now().UnixNano()))
@@ -14,13 +14,13 @@ func randomWithRange(min, max int) int {
 }
 
 func calculate(d float64) (float64, float64) {
-    // hitung luas
-    var area = math.Pi * math.Pow(d / 2, 2)
-    // hitung keliling
-    var circumference = math.Pi * d
+	// hitung luas
+	var area = math.Pi * math.Pow(d/2, 2)
+	// hitung keliling
+	var circumference = math.Pi * d
 
-    // kembalikan 2 nilai
-    return area, circumference
+	// kembalikan 2 nilai
+	return area, circumference
 }
 
 func main() {
@@ -35,9 +35,9 @@ jejrt jejrj`
 	fmt.Println(msg)
 
 	const (
-		square = 939
-		cube uint8  = 123
-		isToday bool = true
+		square        = 939
+		cube    uint8 = 123
+		isToday bool  = true
 	)
 
 	fmt.Println(square, cube, isToday)
@@ -60,7 +60,7 @@ jejrt jejrj`
 	var buah = []string{"nanas", "pear", "mango", "klengkeng", "pisang"}
 	fmt.Println("panjang array/slice buah:", len(buah))
 	fmt.Println("capasitas array/slice buah:", cap(buah))
-	
+
 	dst := make([]string, 5)
 	src := []string{"apel", "jeruk", "anggur", "kiwi", "semangka"}
 	n := copy(dst, src)
@@ -83,7 +83,6 @@ jejrt jejrj`
 	var diameter float64 = 10.0
 	area, circumference := calculate(diameter)
 	fmt.Printf("Luas lingkaran dengan diameter %.2f adalah %.2f\n", diameter, area)
-	fmt.Printf("Keliling lingkaran dengan diameter %.2f adalah %.2f\n", diameter, circumference) 
+	fmt.Printf("Keliling lingkaran dengan diameter %.2f adalah %.2f\n", diameter, circumference)
 
 }
-
