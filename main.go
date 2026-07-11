@@ -1,6 +1,7 @@
 package main
 
 import (
+	"basic-go/array"
 	"basic-go/loop"
 	"fmt"
 )
@@ -8,4 +9,5 @@ import (
 func main() {
 	fmt.Println("Hello, World!")
 	loop.LoopLearn()
+	array.ArrayLearn()
 }
