@@ -1,4 +1,4 @@
-package main
+package error
 
 import (
 	"errors"
@@ -34,7 +34,6 @@ func main() {
 		fmt.Println("hall")
 	} else {
 		panic(err.Error())
-		fmt.Println("enddd")
 	}
 	// if err == nil {
 	//     fmt.Println(number, "is number")
