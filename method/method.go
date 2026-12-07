@@ -13,7 +13,9 @@ func (u User) SebutNama() string {
 	return fmt.Sprintf("Name: %s, Age: %d, Email: %s", u.Name, u.Age, u.Email)
 }
 
-fun
+func Jupiter() float64 {
+	return 99.2
+}
 
 type Mandor struct {
 	Jeneng    string
